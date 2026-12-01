@@ -1,0 +1,46 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+
+\begin{document}
+\begin{flushleft}
+    \textbf{Homework 6} \\
+    Jordan Miller \\
+    CS:3620 \\
+    \today
+\end{flushleft}
+
+\textbf{Given:}
+\begin{itemize}
+    \item Block size: 512 B
+    \item Block address size: 4 B
+    \item An inode contains 12 block pointers: 10 direct, 1 single indirect,
+          1 double indirect
+\end{itemize}
+
+\textbf{Solution:}
+
+Number of pointers in a block:
+\[
+    \frac{512\text{ B}}{4\text{ B}} = 128
+\]
+
+Number of blocks pointed to by the direct pointers: $10$
+
+Number of blocks pointed to by a single indirect pointer: $128$
+
+Number of blocks pointed to by a double indirect pointer:
+$128 \times 128 = 16{,}384$
+
+Total number of blocks pointed to by the pointers:
+\[
+    10 + 128 + 128^2 = 10 + 128 + 16{,}384 = 16{,}522 \text{ blocks}
+\]
+
+Maximum file size:
+\[
+    16{,}522 \times 512\text{ B} = 8{,}459{,}264\text{ B} \approx 8.07\text{ MB}
+\]
+
+\end{document}
